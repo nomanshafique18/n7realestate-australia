@@ -1,0 +1,269 @@
+/* ===========================
+   Responsive Media Queries
+   =========================== */
+
+@media (max-width: 991.98px) {
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    .main-nav .nav-link.active::after {
+        left: 14px;
+        right: auto;
+        width: 36px;
+    }
+
+    .btn-schedule {
+        margin-top: 8px;
+        margin-bottom: 6px;
+    }
+
+    .hero-outer {
+        padding-inline: 16px;
+    }
+
+    .hero-content {
+        padding: 36px 12px;
+    }
+
+    .mv-video-card,
+    .mv-cutout-card {
+        height: 320px;
+    }
+
+    .testimonial-slide {
+        flex: 0 0 calc((100% - 24px) / 2);
+    }
+
+    .footer-socials {
+        justify-content: flex-start;
+        gap: 14px 24px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .testimonials-subtitle {
+        margin: 0 auto 40px;
+    }
+
+    .explore-locations-section {
+        padding-bottom: 40px;
+    }
+
+    .featured-properties-section {
+        padding-bottom: 30px;
+    }
+
+    .featured-properties-heading {
+        margin-bottom: 30px;
+    }
+
+    .newsletter-section {
+        padding-bottom: 20px;
+    }
+
+    .newsletter-title {
+        font-size: clamp(1.6rem, 3vw, 2.35rem);
+    }
+
+    .stats-section {
+        padding-bottom: 40px;
+    }
+
+    .mission-vision-section {
+        padding: 30px 0;
+    }
+
+    .who-we-are-section {
+        padding: 40px 0;
+    }
+
+    .who-we-are-section .section-divider {
+        margin-top: 40px;
+    }
+
+    .mv-video-card,
+    .mv-cutout-card {
+        height: 280px;
+    }
+
+    .mission-vision-section .section-divider {
+        margin-top: 48px;
+    }
+
+    .testimonials-section {
+        padding: 56px 0;
+    }
+
+    .blogs-section {
+        padding: 52px 0 44px;
+    }
+
+    .site-footer-card {
+        padding: 40px 12px 28px;
+        border-radius: 16px;
+    }
+
+    .footer-bottom {
+        margin-top: 36px;
+    }
+
+    .footer-about-text {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .blogs-section {
+        padding: 30px 0;
+    }
+
+    .testimonials-section {
+        padding: 30px 0;
+    }
+
+    .testimonials-subtitle {
+        margin: 0 auto 30px;
+    }
+
+    .explore-locations-section {
+        padding-bottom: 30px;
+    }
+
+    .featured-properties-section {
+        padding-bottom: 20px;
+    }
+
+    .featured-properties-heading {
+        margin-bottom: 20px;
+    }
+
+    .newsletter-section {
+        padding-bottom: 20px;
+    }
+
+    .newsletter-title {
+        font-size: clamp(1.4rem, 3vw, 2.35rem);
+    }
+
+    .stats-section {
+        padding-bottom: 30px;
+    }
+
+    .mission-vision-section {
+        padding: 10px 0;
+    }
+
+    .who-we-are-section {
+        padding: 30px 0;
+    }
+
+    .who-we-are-section .section-divider {
+        margin-top: 30px;
+    }
+
+    .hero-outer {
+        padding-inline: 12px;
+    }
+
+    .brand-logo-img {
+        height: 30px;
+    }
+
+    .top-bar-search {
+        flex: 1 1 140px;
+        max-width: 210px;
+    }
+
+    .hero-card {
+        min-height: 420px;
+        border-radius: 16px;
+    }
+
+    .hero-content {
+        padding: 28px 12px;
+    }
+
+    .hero-title {
+        font-size: clamp(1.75rem, 6.2vw, 2.25rem);
+    }
+
+    .search-tabs .nav-item {
+        flex: 1 1 0;
+        text-align: center;
+    }
+
+    .search-tabs .nav-link {
+        width: 100%;
+        padding: 10px 8px;
+    }
+
+    .btn-filters,
+    .btn-search-gold {
+        flex: 1;
+    }
+
+    .mv-video-card,
+    .mv-cutout-card {
+        height: 250px;
+    }
+
+    .newsletter-card {
+        min-height: 320px;
+        border-radius: 16px;
+    }
+
+    .newsletter-content {
+        padding: 40px 16px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-input,
+    .btn-newsletter-subscribe {
+        width: 100%;
+    }
+
+    .property-card-img {
+        height: 210px;
+    }
+
+    .property-specs {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+    }
+
+    .property-tags {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .btn-view-all {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .featured-properties-section .section-divider {
+        margin-top: 48px;
+    }
+
+    .location-card-img {
+        height: 180px;
+    }
+
+    .testimonial-slide {
+        flex: 0 0 100%;
+    }
+
+    .blog-card {
+        height: 340px;
+    }
+
+    .btn-blogs-view-all {
+        padding: 8px 28px;
+    }
+}
