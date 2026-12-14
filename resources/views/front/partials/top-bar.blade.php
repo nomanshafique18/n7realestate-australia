@@ -1,7 +1,23 @@
 @php
     $topPhone = ! empty($siteSettings['contact_phone']) ? $siteSettings['contact_phone'] : '+66 859 5689';
     $topEmail = ! empty($siteSettings['contact_email']) ? $siteSettings['contact_email'] : 'info@n7realestate.com.au';
-    $topAddress = ! empty($siteSettings['contact_address']) ? $siteSettings['contact_address'] : 'Melbourne, Victoria';
+    $rawAddress = ! empty($siteSettings['contact_address']) ? $siteSettings['contact_address'] : 'Melbourne, Australia';
+
+    $addressParts = array_values(array_filter(array_map(
+        fn ($part) => trim(preg_replace('/\s*\d{4,}$/', '', trim($part))),
+        preg_split('/[,\r\n]+/', $rawAddress) ?: []
+    )));
+
+    $auStates = ['victoria', 'vic', 'new south wales', 'nsw', 'queensland', 'qld', 'western australia', 'wa', 'south australia', 'sa', 'tasmania', 'tas', 'act', 'nt'];
+    $count = count($addressParts);
+
+    if ($count >= 3 && in_array(strtolower($addressParts[$count - 2]), $auStates, true)) {
+        $topAddress = $addressParts[$count - 3] . ', ' . $addressParts[$count - 1];
+    } elseif ($count >= 2) {
+        $topAddress = $addressParts[$count - 2] . ', ' . $addressParts[$count - 1];
+    } else {
+        $topAddress = $addressParts[0] ?? 'Melbourne, Australia';
+    }
 
     $topSocials = [
         ['key' => 'social_instagram', 'icon' => 'bi-instagram', 'label' => 'Instagram'],
