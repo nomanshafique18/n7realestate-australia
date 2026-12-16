@@ -267,3 +267,18 @@
         padding: 8px 28px;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg-img,
+    .hero-title,
+    .hero-subtitle,
+    .hero-actions-animate {
+        animation: none !important;
+    }
+
+    .js-reveal-ready [data-animate] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

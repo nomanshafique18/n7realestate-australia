@@ -68,17 +68,19 @@
 
 <section class="featured-properties-section">
     <div class="container">
-        <h2 class="featured-properties-heading">{{ $fpHeading }}</h2>
+        <h2 class="featured-properties-heading" data-animate="fade-up">{{ $fpHeading }}</h2>
 
         <div class="row gx-4 gy-5">
             @foreach ($configuredProperties as $property)
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-4" data-animate="fade-up" data-delay="{{ ($loop->index % 3) * 100 }}">
                     <article class="property-card">
                         <div class="property-card-media">
                             <img
                                 src="{{ $property['image'] }}"
                                 alt="{{ $property['address'] }}"
                                 class="property-card-img"
+                                loading="lazy"
+                                decoding="async"
                             >
 
                             <span class="property-badge">{{ $property['badge'] }}</span>

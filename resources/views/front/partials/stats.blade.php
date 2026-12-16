@@ -24,10 +24,10 @@
     <div class="container">
         <div class="row text-center g-4">
             @foreach ($statItems as $item)
-                <div class="col-6 col-lg-3">
+                <div class="col-6 col-lg-3" data-animate="fade-up" data-delay="{{ $loop->index * 90 }}">
                     <div class="stat-item">
                         <div class="stat-number">
-                            {{ $item['number'] }}<sup class="stat-plus">+</sup>
+                            <span data-animate="fade-up" data-countup="{{ $item['number'] }}">{{ $item['number'] }}</span><sup class="stat-plus">+</sup>
                         </div>
                         <div class="stat-label">{{ $item['label'] }}</div>
                     </div>

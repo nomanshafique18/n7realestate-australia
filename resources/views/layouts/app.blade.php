@@ -37,6 +37,63 @@
 
     <!-- Bootstrap 5.3 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        (function () {
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced || !('IntersectionObserver' in window)) {
+                return;
+            }
+
+            document.documentElement.classList.add('js-reveal-ready');
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                    if (delay > 0) {
+                        el.style.transitionDelay = delay + 'ms';
+                    }
+                    el.classList.add('is-visible');
+
+                    if (el.hasAttribute('data-countup')) {
+                        animateCount(el);
+                    }
+
+                    observer.unobserve(el);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('[data-animate]').forEach(function (el) {
+                observer.observe(el);
+            });
+
+            function animateCount(el) {
+                const targetRaw = (el.getAttribute('data-countup') || '').trim();
+                const numeric = parseInt(targetRaw.replace(/,/g, ''), 10);
+                if (isNaN(numeric) || numeric <= 0) return;
+
+                const hasComma = targetRaw.includes(',');
+                const duration = 1100;
+                const start = performance.now();
+
+                function step(now) {
+                    const progress = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(numeric * eased);
+                    el.textContent = hasComma ? current.toLocaleString('en-US') : String(current);
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        el.textContent = targetRaw;
+                    }
+                }
+
+                requestAnimationFrame(step);
+            }
+        })();
+    </script>
 </body>
 </html>
 

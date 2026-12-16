@@ -17,19 +17,21 @@
 <section class="who-we-are-section">
     <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
-            <div class="col-lg-6">
+            <div class="col-lg-6" data-animate="fade-left">
                 <h2 class="who-we-are-title">{{ $whoWeAreTitle }}</h2>
                 <p class="who-we-are-text">
                     {!! nl2br(e($whoWeAreContent)) !!}
                 </p>
             </div>
 
-            <div class="col-lg-6 d-flex justify-content-center justify-content-lg-end">
+            <div class="col-lg-6 d-flex justify-content-center justify-content-lg-end" data-animate="zoom-in" data-delay="120">
                 <div class="who-we-are-card">
                     <img
                         src="{{ $whoWeAreImage }}"
                         alt="{{ $whoWeAreTitle }}"
                         class="who-we-are-img img-fluid"
+                        loading="lazy"
+                        decoding="async"
                     >
                 </div>
             </div>

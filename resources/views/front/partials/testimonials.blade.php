@@ -87,14 +87,14 @@
 
 <section class="testimonials-section">
     <div class="container">
-        <div class="text-center">
+        <div class="text-center" data-animate="fade-up">
             <h2 class="testimonials-heading">{{ $testiHeading }}</h2>
             <p class="testimonials-subtitle">
                 {{ $testiSubtitle }}
             </p>
         </div>
 
-        <div class="testimonials-viewport">
+        <div class="testimonials-viewport" data-animate="fade-up" data-delay="120">
             <div class="testimonials-track" id="testimonialsTrack">
                 @foreach ($testimonials as $item)
                     <div class="testimonial-slide">
@@ -103,7 +103,7 @@
 
                             <div class="testimonial-author">
                                 @if (! empty($item['image']))
-                                    <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="testimonial-avatar" style="object-fit: cover;">
+                                    <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="testimonial-avatar" style="object-fit: cover;" loading="lazy" decoding="async">
                                 @else
                                     <span class="testimonial-avatar" aria-hidden="true">{{ $item['initials'] }}</span>
                                 @endif
