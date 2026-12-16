@@ -1,5 +1,5 @@
 <section id="explore" class="property-search-section">
-    <div class="container">
+    <div class="container" data-animate="fade-up">
         <!-- Category Tabs -->
         <ul class="nav search-tabs" id="propertySearchTabs" role="tablist">
             <li class="nav-item" role="presentation">

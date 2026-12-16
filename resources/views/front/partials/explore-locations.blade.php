@@ -40,17 +40,19 @@
 
 <section class="explore-locations-section">
     <div class="container">
-        <h2 class="explore-locations-heading">{{ $locHeading }}</h2>
+        <h2 class="explore-locations-heading" data-animate="fade-up">{{ $locHeading }}</h2>
 
         <div class="row g-4">
             @foreach ($locations as $location)
-                <div class="col-sm-6 col-lg-3">
+                <div class="col-sm-6 col-lg-3" data-animate="fade-up" data-delay="{{ ($loop->index % 4) * 90 }}">
                     <a href="{{ $location['url'] }}" class="location-card">
                         <div class="location-card-media">
                             <img
                                 src="{{ $location['image'] }}"
                                 alt="{{ $location['title'] }}"
                                 class="location-card-img"
+                                loading="lazy"
+                                decoding="async"
                             >
                         </div>
                         <div class="location-card-label">{{ $location['label'] }}</div>

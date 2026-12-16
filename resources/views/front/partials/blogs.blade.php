@@ -58,19 +58,21 @@
 
 <section class="blogs-section">
     <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-lg-2">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-lg-2" data-animate="fade-up">
             <h2 class="blogs-heading">{{ $blogsHeading }}</h2>
             <a href="{{ $blogsButtonUrl }}" class="btn-blogs-view-all">{{ $blogsButtonText }}</a>
         </div>
 
         <div class="row g-4">
             @foreach ($blogs as $blog)
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-4" data-animate="fade-up" data-delay="{{ ($loop->index % 3) * 100 }}">
                     <a href="{{ $blog['url'] }}" class="blog-card">
                         <img
                             src="{{ $blog['image'] }}"
                             alt="{{ $blog['title'] }}"
                             class="blog-card-img"
+                            loading="lazy"
+                            decoding="async"
                         >
                         <div class="blog-card-overlay"></div>
 

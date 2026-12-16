@@ -1446,3 +1446,67 @@ a.footer-contact-value:hover {
 .footer-socials a:hover {
     color: #ffffff;
 }
+
+/* ===========================
+   Home Page Animations
+   =========================== */
+@keyframes heroImageSettle {
+    from {
+        transform: scale(1.06);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-bg-img {
+    animation: heroImageSettle 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-title {
+    animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-subtitle {
+    animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.hero-actions-animate {
+    animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.js-reveal-ready [data-animate] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.js-reveal-ready [data-animate="zoom-in"] {
+    transform: scale(0.95) translateY(16px);
+}
+
+.js-reveal-ready [data-animate="fade-left"] {
+    transform: translateX(-24px);
+}
+
+.js-reveal-ready [data-animate="fade-right"] {
+    transform: translateX(24px);
+}
+
+.js-reveal-ready [data-animate].is-visible {
+    opacity: 1;
+    transform: none;
+}

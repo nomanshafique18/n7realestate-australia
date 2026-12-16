@@ -25,11 +25,13 @@
 
 <section class="newsletter-section">
     <div class="hero-outer">
-        <div class="newsletter-card">
+        <div class="newsletter-card" data-animate="zoom-in">
             <img
                 src="{{ $newsletterImage }}"
                 alt="{{ strip_tags($newsletterTitle) }}"
                 class="newsletter-bg-img"
+                loading="lazy"
+                decoding="async"
             >
             <div class="newsletter-overlay"></div>
 

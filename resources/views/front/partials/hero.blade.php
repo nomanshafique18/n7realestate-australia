@@ -48,7 +48,7 @@
                                 {{ $heroDescription }}
                             </p>
 
-                            <div class="d-flex flex-wrap align-items-center gap-3">
+                            <div class="d-flex flex-wrap align-items-center gap-3 hero-actions-animate">
                                 <a href="{{ $primaryBtnUrl }}" class="btn-hero-primary">
                                     <span>{{ $primaryBtnText }}</span>
                                     <span class="arrow-circle">

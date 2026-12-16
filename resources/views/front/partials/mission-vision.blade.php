@@ -40,7 +40,7 @@
     <div class="container">
         <!-- Top Row: Mission & Vision + Headline -->
         <div class="row align-items-start g-4 g-lg-5">
-            <div class="col-lg-5">
+            <div class="col-lg-5" data-animate="fade-up">
                 <div class="mb-4 pb-lg-2">
                     <h2 class="mv-heading">{{ $missionTitle }}</h2>
                     <p class="mv-text">
@@ -56,7 +56,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-7">
+            <div class="col-lg-7" data-animate="fade-up" data-delay="120">
                 <h2 class="mv-display-title">
                     {!! $formattedDisplayTitle !!}
                 </h2>
@@ -69,12 +69,14 @@
 
         <!-- Bottom Row: Video Card & Cutout Property Card -->
         <div class="row g-4 mt-4 pt-lg-2 align-items-stretch">
-            <div class="col-lg-7">
+            <div class="col-lg-7" data-animate="zoom-in">
                 <div class="mv-video-card">
                     <img
                         src="{{ $mvPrimaryImage }}"
                         alt="N7 Real Estate Interior"
                         class="mv-video-img"
+                        loading="lazy"
+                        decoding="async"
                     >
                     <div class="mv-video-overlay"></div>
 
@@ -95,13 +97,15 @@
                 </div>
             </div>
 
-            <div class="col-lg-5">
+            <div class="col-lg-5" data-animate="zoom-in" data-delay="150">
                 <div class="mv-cutout-card">
                     <div class="mv-cutout-bg"></div>
                     <img
                         src="{{ $mvSecondaryImage }}"
                         alt="Modern Australian Architecture"
                         class="mv-cutout-img"
+                        loading="lazy"
+                        decoding="async"
                     >
                 </div>
             </div>
